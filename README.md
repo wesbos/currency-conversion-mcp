@@ -2,6 +2,9 @@
 
 An MCP server that provides real-time currency conversion and exchange rate data using the Frankfurter API.
 
+<a href="https://glama.ai/mcp/servers/@wesbos/currency-conversion-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@wesbos/currency-conversion-mcp/badge" alt="Currency Converter MCP server" />
+</a>
 
 ## Using
 
