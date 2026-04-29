@@ -37,7 +37,9 @@ export async function getLatestRates(
 		if (symbols) params.append("symbols", symbols.toUpperCase());
 
 		const url = `${FRANKFURTER_API_BASE}/latest${params.toString() ? `?${params.toString()}` : ""}`;
-		const response = await fetch(url);
+		const response = await fetch(url, {
+			cf: { cacheTtl: 3600, cacheEverything: true },
+		});
 
 		if (!response.ok) {
 			return {

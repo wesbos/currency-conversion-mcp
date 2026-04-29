@@ -40,7 +40,9 @@ export async function getHistoricalRates(
 		if (symbols) params.append("symbols", symbols.toUpperCase());
 
 		const url = `${FRANKFURTER_API_BASE}/${date}${params.toString() ? `?${params.toString()}` : ""}`;
-		const response = await fetch(url);
+		const response = await fetch(url, {
+			cf: { cacheTtl: 604800, cacheEverything: true },
+		});
 
 		if (!response.ok) {
 			return {
