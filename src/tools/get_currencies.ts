@@ -15,7 +15,9 @@ export async function getCurrencies(
 ): Promise<ToolResponse> {
 	try {
 		const url = `${FRANKFURTER_API_BASE}/currencies`;
-		const response = await fetch(url);
+		const response = await fetch(url, {
+			cf: { cacheTtl: 86400, cacheEverything: true },
+		});
 
 		if (!response.ok) {
 			return {

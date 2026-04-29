@@ -37,7 +37,9 @@ export async function convertCurrency(
 
 	try {
 		const url = `${FRANKFURTER_API_BASE}/latest?base=${from.toUpperCase()}&symbols=${to.toUpperCase()}`;
-		const response = await fetch(url);
+		const response = await fetch(url, {
+			cf: { cacheTtl: 3600, cacheEverything: true },
+		});
 
 		if (!response.ok) {
 			return {
